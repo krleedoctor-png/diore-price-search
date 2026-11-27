@@ -5,6 +5,11 @@ on:
     # 21:00 UTC = 06:00 KST (매일 아침 6시 한국시간)
     - cron: '0 21 * * *'
   workflow_dispatch:
+    inputs:
+      accept_shrink:
+        description: '이전보다 크게 줄어든 수집 결과도 이번 한 번은 받아들임 (사이트에서 실제로 항목을 줄였을 때만 켜기)'
+        type: boolean
+        default: false
 
 jobs:
   update:
@@ -22,6 +27,9 @@ jobs:
         run: npm install --no-audit --no-fund
 
       - name: Run crawler
+        id: crawl
+        env:
+          ACCEPT_SHRINK: ${{ inputs.accept_shrink }}
         run: npm run crawl
 
       - name: Commit and push if changed
@@ -35,3 +43,16 @@ jobs:
             git commit -m "chore: auto-update prices ($(TZ=Asia/Seoul date +%Y-%m-%d\ %H:%M\ KST))"
             git push
           fi
+
+      # 수집에 실패한 언어가 있으면(이전 데이터를 그대로 둔 경우 포함) 실행을 실패(빨간색)로 끝낸다.
+      # 그래야 GitHub 가 알림을 보낸다. 커밋·푸시가 끝난 뒤의 마지막 단계라서,
+      # 수집에 성공한 언어의 새 가격은 이미 올라간 상태다.
+      - name: Fail the run if any language was not updated
+        if: steps.crawl.outputs.failed != ''
+        env:
+          FAILED: ${{ steps.crawl.outputs.failed }}
+          FAILED_DETAIL: ${{ steps.crawl.outputs.failed_detail }}
+        run: |
+          echo "::error title=가격 수집 실패::새로 수집하지 못한 언어: $FAILED — $FAILED_DETAIL"
+          echo "수집에 성공한 언어는 위 단계에서 이미 반영되었습니다. 실패한 언어는 prices.json 에 이전 데이터가 그대로 있습니다."
+          exit 1
