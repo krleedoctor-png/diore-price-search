@@ -1,9 +1,13 @@
 {
-  "updated_at": "2026-12-28T00:31:20.514Z",
+  "updated_at": "2026-12-29T03:26:27.394Z",
   "languages": {
     "ko": {
       "name": "한국어",
       "updated_at": "2026-12-28T00:31:20.514Z",
+      "stale": {
+        "since": "2026-12-29T03:26:27.394Z",
+        "reason": "HTTP 403 https://dioreclinic.com/index.php?_simpleApps=etc%2Fcart_resv2&_dbpath=&mvwizhistory_id=&mvwiz=c685117779db8e%2Fcolumn_6859018812128&_get=%7B%22idx%22%3A%22c685117779db8e%22%7D&_ajaxpage=true"
+      },
       "event": [
         {
           "category": "⏭️패스트트랙",
@@ -2285,6 +2289,10 @@
     "en": {
       "name": "English",
       "updated_at": "2026-12-28T00:31:20.514Z",
+      "stale": {
+        "since": "2026-12-29T03:26:27.394Z",
+        "reason": "HTTP 403 https://en.dioreclinic.com/index.php?_simpleApps=etc%2Fcart_resv2&_dbpath=&mvwizhistory_id=&mvwiz=c685117779db8e%2Fcolumn_6859018812128&_get=%7B%22idx%22%3A%22c685117779db8e%22%7D&_ajaxpage=true"
+      },
       "event": [
         {
           "category": "⏭️Fast Track",
@@ -4755,6 +4763,10 @@
     "jp": {
       "name": "日本語",
       "updated_at": "2026-12-28T00:31:20.514Z",
+      "stale": {
+        "since": "2026-12-29T03:26:27.394Z",
+        "reason": "HTTP 403 https://jp.dioreclinic.com/index.php?_simpleApps=etc%2Fcart_resv2&_dbpath=&mvwizhistory_id=&mvwiz=c685117779db8e%2Fcolumn_6859018812128&_get=%7B%22idx%22%3A%22c685117779db8e%22%7D&_ajaxpage=true"
+      },
       "event": [
         {
           "category": "時短パス",
@@ -7836,6 +7848,10 @@
     "cn": {
       "name": "中文",
       "updated_at": "2026-12-28T00:31:20.514Z",
+      "stale": {
+        "since": "2026-12-29T03:26:27.394Z",
+        "reason": "HTTP 403 https://cn.dioreclinic.com/index.php?_simpleApps=etc%2Fcart_resv2&_dbpath=&mvwizhistory_id=&mvwiz=c685117779db8e%2Fcolumn_6859018812128&_get=%7B%22idx%22%3A%22c685117779db8e%22%7D&_ajaxpage=true"
+      },
       "event": [
         {
           "category": "⏭️短時高效療程",
@@ -10452,6 +10468,10 @@
     "th": {
       "name": "ไทย",
       "updated_at": "2026-12-28T00:31:20.514Z",
+      "stale": {
+        "since": "2026-12-29T03:26:27.394Z",
+        "reason": "HTTP 403 https://thai.dioreclinic.com/index.php?_simpleApps=etc%2Fcart_resv2&_dbpath=&mvwizhistory_id=&mvwiz=c685117779db8e%2Fcolumn_6859018812128&_get=%7B%22idx%22%3A%22c685117779db8e%22%7D&_ajaxpage=true"
+      },
       "event": [
         {
           "category": "⏭️Fast Track",
